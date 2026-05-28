@@ -1,0 +1,560 @@
+:root {
+    --bg-color: #0b0f19;
+    --panel-bg: rgba(20, 26, 42, 0.6);
+    --card-bg: rgba(30, 39, 60, 0.5);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --neon-blue: #00d2ff;
+    --neon-green: #00ff88;
+    --neon-red: #ff3366;
+    --neon-purple: #b05bff;
+    --text-primary: #ffffff;
+    --text-secondary: #8b9bb4;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at 50% 0%, #1a233a 0%, #0b0f19 50%);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dashboard-container {
+    width: 98vw;
+    height: 96vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Glassmorphism utility */
+.panel, .card, .dashboard-header, .safety-bar {
+    background: var(--panel-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Header */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo h1 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.version {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.header-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.icon-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+/* Main Content Area */
+.main-content {
+    display: flex;
+    gap: 1rem;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Panels */
+.panel {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.panel-header h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.panel-header .subtitle {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Left Panel: Telemetry */
+.telemetry-panel {
+    flex: 0 0 300px;
+}
+
+.card {
+    padding: 1.2rem;
+    background: var(--card-bg);
+}
+
+.card h3 {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px currentColor;
+}
+
+.dot.online { color: var(--neon-green); background: var(--neon-green); }
+.status-text { font-size: 1.5rem; font-weight: 600; color: var(--neon-green); }
+
+.state-value {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* ── CURRENT STAGE 파이프라인 ── */
+.stage-pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.6rem;
+}
+.stage-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    flex: 0 0 auto;
+    min-width: 0;
+}
+.stage-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: all 0.25s ease;
+}
+.stage-label {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.4);
+    transition: color 0.25s ease;
+}
+.stage-connector {
+    flex: 1;
+    height: 2px;
+    background: rgba(255,255,255,0.1);
+    margin: 0 0.3rem;
+    margin-bottom: 1rem;  /* dot 중앙 정렬용 보정 */
+    transition: background 0.25s ease;
+}
+
+/* 지난 단계 = 완료 */
+.stage-step.done .stage-dot {
+    border-color: var(--neon-green);
+    background: rgba(0, 255, 136, 0.15);
+    color: var(--neon-green);
+}
+.stage-step.done .stage-label {
+    color: var(--neon-green);
+}
+.stage-connector.done {
+    background: var(--neon-green);
+}
+
+/* 현재 단계 = 활성 (글로우) */
+.stage-step.active .stage-dot {
+    border-color: var(--neon-blue);
+    background: rgba(0, 210, 255, 0.25);
+    color: #fff;
+    box-shadow: 0 0 14px var(--neon-blue), inset 0 0 8px rgba(0, 210, 255, 0.4);
+    animation: stage-pulse 1.6s ease-in-out infinite;
+}
+.stage-step.active .stage-label {
+    color: var(--neon-blue);
+    font-weight: 700;
+}
+@keyframes stage-pulse {
+    0%, 100% { box-shadow: 0 0 14px var(--neon-blue), inset 0 0 8px rgba(0, 210, 255, 0.4); }
+    50%      { box-shadow: 0 0 22px var(--neon-blue), inset 0 0 12px rgba(0, 210, 255, 0.6); }
+}
+
+.stage-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+.stage-header h3 {
+    margin: 0;
+}
+.stage-status {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    font-weight: 700;
+}
+.stage-status.complete { color: var(--neon-green); }
+.stage-status.active   { color: var(--neon-blue); }
+
+
+.joints-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.joints-grid span {
+    color: var(--text-primary);
+    font-weight: 600;
+    float: right;
+}
+
+.health-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--neon-green);
+}
+
+.progress-bar {
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    margin-top: 0.5rem;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+    box-shadow: 0 0 10px var(--neon-green);
+}
+
+/* Center Panel: Video */
+.video-panel {
+    flex: 1;
+}
+
+.video-container {
+    position: relative;
+    flex: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--neon-blue);
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+    background: #000;
+}
+
+.video-stream {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.video-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    pointer-events: none;  /* 그 아래 zone-canvas 클릭이 도달하도록 */
+}
+
+.overlay-text {
+    font-family: monospace;
+    color: var(--neon-green);
+    font-size: 0.9rem;
+}
+
+/* Safety Zone drawing overlay */
+.zone-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.zone-overlay.drawing {
+    pointer-events: auto;
+    cursor: crosshair;
+}
+
+.zone-controls {
+    display: flex;
+    gap: 0.4rem;
+}
+.zone-btn {
+    background: var(--card-bg);
+    color: var(--neon-blue);
+    border: 1px solid var(--neon-blue);
+    border-radius: 4px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    font-family: inherit;
+}
+.zone-btn:hover:not(:disabled) {
+    background: rgba(0, 210, 255, 0.15);
+}
+.zone-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+.zone-btn-confirm {
+    color: var(--neon-green);
+    border-color: var(--neon-green);
+}
+.zone-btn-confirm:hover:not(:disabled) {
+    background: rgba(0, 255, 136, 0.15);
+}
+.zone-btn-clear {
+    color: #ff6060;
+    border-color: #ff6060;
+}
+.zone-btn-clear:hover:not(:disabled) {
+    background: rgba(255, 96, 96, 0.15);
+}
+
+/* Right Panel: Logs */
+.logs-panel {
+    flex: 0 0 350px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+.logs-clear-btn {
+    background: transparent;
+    color: #ff6060;
+    border: 1px solid #ff6060;
+    border-radius: 4px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s ease;
+}
+.logs-clear-btn:hover {
+    background: rgba(255, 96, 96, 0.15);
+}
+.logs-clear-btn:active {
+    background: rgba(255, 96, 96, 0.3);
+}
+
+/* 휴대폰 탭 닫기 — 카드가 우측으로 스와이프 + 페이드 */
+@keyframes log-swipe-out {
+    0%   { transform: translateX(0)     scale(1);    opacity: 1; }
+    100% { transform: translateX(120%)  scale(0.95); opacity: 0; }
+}
+.log-card.swiping {
+    animation: log-swipe-out 0.32s cubic-bezier(0.55, 0.08, 0.68, 0.53) forwards;
+    pointer-events: none;
+}
+/* 폴링이 즉시 빈 배열로 덮어쓰지 않도록 그냥 클래스만 부여 */
+
+.logs-container {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding-right: 0.5rem;
+}
+
+.logs-container::-webkit-scrollbar {
+    width: 6px;
+}
+.logs-container::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+.log-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.8rem;
+    font-size: 0.85rem;
+    border-left: 3px solid var(--neon-blue);
+}
+
+.log-card.OBJECT { border-left-color: var(--neon-blue); }
+.log-card.GESTURE { border-left-color: var(--neon-purple); }
+.log-card.VOICE { border-left-color: var(--neon-green); }
+.log-card.SAFETY { border-left-color: var(--neon-red); }
+
+.log-header {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-secondary);
+    margin-bottom: 0.3rem;
+}
+
+.log-message {
+    font-weight: 600;
+}
+
+/* Footer: Safety Bar */
+.safety-bar {
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.safety-title {
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--neon-blue);
+    border-color: var(--neon-blue);
+}
+.btn-secondary:hover {
+    background: rgba(0, 210, 255, 0.1);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+}
+
+.btn-warning {
+    background: transparent;
+    color: var(--neon-purple);
+    border-color: var(--neon-purple);
+}
+
+.btn-danger {
+    background: rgba(255, 51, 102, 0.1);
+    color: var(--neon-red);
+    border-color: var(--neon-red);
+    font-size: 1.1rem;
+    box-shadow: 0 0 20px rgba(255, 51, 102, 0.2);
+}
+
+.btn-danger:hover, .btn-danger:active {
+    background: var(--neon-red);
+    color: white;
+    box-shadow: 0 0 30px var(--neon-red);
+}
+
+/* ── Safety Mode Banner ─────────────────────────────────────────────── */
+.safety-banner {
+    position: fixed;
+    top: 1.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    background: rgba(20, 26, 42, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 14px;
+    padding: 0.9rem 2rem;
+    min-width: 380px;
+    text-align: center;
+    pointer-events: auto;
+    animation: pulseGlow 1.6s ease-in-out infinite;
+}
+.safety-banner.hidden { display: none; }
+.safety-banner.pause  { border: 2px solid var(--neon-purple); box-shadow: 0 0 28px rgba(176,91,255,0.5); }
+.safety-banner.emerg  { border: 2px solid var(--neon-red);    box-shadow: 0 0 30px rgba(255,51,102,0.55); }
+.safety-banner-title { font-size: 1.4rem; font-weight: 800; letter-spacing: 2px; }
+.safety-banner.pause .safety-banner-title { color: var(--neon-purple); }
+.safety-banner.emerg .safety-banner-title { color: var(--neon-red); }
+.safety-banner-sub { margin-top: 0.3rem; color: var(--text-secondary); font-size: 0.85rem; }
+.safety-banner-timer {
+    margin-top: 0.5rem; font-size: 1.6rem; font-weight: 700;
+    color: var(--neon-green); font-variant-numeric: tabular-nums;
+}
+.safety-banner-timer.hidden { display: none; }
+.safety-banner-actions { margin-top: 0.7rem; display: flex; gap: 0.6rem; justify-content: center; }
+.safety-banner-actions.hidden { display: none; }
+.safety-banner-actions .btn { padding: 0.5rem 1.2rem; font-size: 0.9rem; }
+@keyframes pulseGlow {
+    0%, 100% { filter: brightness(1.0); }
+    50%      { filter: brightness(1.25); }
+}

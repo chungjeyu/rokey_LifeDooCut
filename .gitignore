@@ -1,0 +1,40 @@
+# === Secrets ===
+.env
+*.env
+!.env.example
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+
+# === ROS2 colcon ===
+build/
+install/
+log/
+
+# === IDE ===
+.vscode/
+.idea/
+*.swp
+
+# === OS ===
+.DS_Store
+Thumbs.db
+
+# === Project runtime artifacts ===
+kiosk/images/*.jpg
+kiosk/images/*.png
+kiosk/video/*.mp4
+kiosk/video/*.webm
+kiosk/firefox_profile/
+
+# Keep folder markers
+!kiosk/images/.gitkeep
+!kiosk/video/.gitkeep
+
+# 예외: 메인 테마 이미지 등 정적 에셋은 무시하지 않음
+!kiosk/static/images/main_theme.png
